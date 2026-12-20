@@ -8,14 +8,24 @@ const pistol = new Weapon('pistol',5,0.15,2,0,0,
     6,
     6,
     '',
-    '',
+    [
+        'Você saca rapidamente a pistola e dispara dois tiros rápidos, acertando o ombro do inimigo',
+        'O estampido seco da pistola ecoa enquanto uma bala perfura a perna do alvo, fazendo-o mancar',
+        'Com as duas mãos firmes na arma, você acerta um tiro preciso no centro do peito do inimigo, forçando-o a cuspir sangue',
+        'Com frieza e pontaria perfeita, você dispara um único tiro bem no meio da testa do alvo, derrubando-o sem vida na hora'
+    ],
     true
 );
 const knife = new Weapon('knife',3,0.40,1.5,0,0,
     Infinity,
     Infinity,
     '',
-    '',
+    [
+        'Você avança agilmente e desfere um corte rápido com a faca, rasgando a pele do inimigo.',
+        'Girando a lâmina em suas mãos, você perfura o abdômen do alvo, forçando-o a recuar de dor',
+        'Você esquiva de um ataque e contra-ataca com um talho horizontal bruto usando sua faca de combate',
+        'Com um movimento rápido e impiedoso, você enterra a faca no pescoço do inimigo, fazendo o sangue jorrar'
+    ],
     true
 );
 
@@ -23,19 +33,34 @@ const shotgun = new Weapon('shotgun',10,0.25,2.3,75,2,
     Infinity,
     Infinity,
     'Um tiro disso de perto e não sobra nem osso pra contar história... a escopeta mais devastadora da região',
-    '',
+    [
+        '',
+        '',
+        '',
+        ''
+    ],
     false
 );
 const machineGun = new Weapon('RifleA',3,0.33,2,115,4,
     Infinity,
     Infinity,
     'Cospe chumbo quente mais rápido que um raio... a arma mais brutal e barulhenta da região',
-    '',
+    [
+        '',
+        '',
+        '',
+        ''
+    ],
     false
 );
 const precisionRifle = new Weapon('Rifleb',25,0.50,2.5,175,5,Infinity,Infinity,
     'Fura o crânio antes mesmo do desgraçado ouvir o estampido... o rifle de maior alcance e precisão da região',
-    '',
+    [
+        '',
+        '',
+        '',
+        ''
+    ],
     false
 );
 

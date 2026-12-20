@@ -1,6 +1,6 @@
 class Stage{
 
-    constructor(enemyLifeEl,logEl,restartEl,itemsEl,reloadEl,finalbattleEl,actionEl,panelEl){
+    constructor(enemyLifeEl,logEl,restartEl,itemsEl,reloadEl,finalbattleEl,actionEl,panelEl,player,enemys){
         this.button = null;
         this.weapon = null; 
         this.enEl = enemyLifeEl;
@@ -11,7 +11,28 @@ class Stage{
         this.finalbattle = finalbattleEl;
         this.attackM = actionEl;
         this.panel = panelEl;
-        this.count; 
+        this.player = player;
+        this.enemys = enemys;
+        this.count;
+
+        this.enLog = [
+            [
+                'O projétil rasga o poncho empoeirado, mas apenas ricocheteia na placa de titânio oculta por baixo, soltando uma chuva de faíscas laranjas contra a terra seca. O impacto mal o faz recuar meio passo',
+                'Ele cospe no chão, ajeita o chapéu de abas largas com o polegar mecânico e mantém o cano do revólver nivelado na altura dos seus olhos, com o visor óptico zumbindo em verde estável'
+            ],
+            [
+                'O golpe atravessa a camada externa da armadura, abrindo um talho fundo onde sangue escuro se mistura a óleo hidráulico quente, pingando e chiando na areia do deserto',
+                'O respirador metálico em seu rosto solta lufadas pesadas de vapor. Os servomotores do braço cibernético começam a chiar sob esforço e você percebe um leve tremor na mira dele enquanto tenta manter a guarda'
+            ],
+            [
+                'Dano severo nos sistemas vitais e mecânicos. Faíscas azuis saltam descontroladamente de um implante exposto nas costelas enquanto uma fileira de alertas vermelhos pisca em seu visor rachado',
+                'Ele cambaleia para trás, arrastando a bota na poeira para não cair, com uma das mãos pressionando o ferimento aberto e a outra segurando a arma com dificuldade. A defesa está completamente desorganizada'
+            ],
+            [
+                'O corpo está crivado de marcas de queimadura e perfurações; o exoesqueleto trava com estalos metálicos secos e fumaça preta escapa pelas juntas superaquecidas. O cheiro de ozônio e pólvora domina o ar',
+                'Ele mal consegue sustentar o próprio peso, apoiado em um joelho ou inclinado para frente como uma marionete com os fios cortados. Só permanece de pé por pura teimosia — um último disparo bem colocado vai encerrar a história dele ali mesmo'
+            ]
+        ]; 
         this.allItems = {
             pistol,
             shotgun,
@@ -35,12 +56,18 @@ class Stage{
     };
 
     upDate(){
-       
+        this.gameOver();
+        this.interfaceUpDate();
+    };
+
+    gameOver(){
         if(playerOne._life <= 0){
             this.panel.style.display = 'none';
             this.restartEl.style.display = 'flex';
         }
-        
+    }
+
+    interfaceUpDate(){
         this.items.forEach(element => {
 
             let dataEl = element.dataset.stats;
@@ -58,7 +85,7 @@ class Stage{
         });
 
         this.enEl.innerHTML = `${enemyOne.life}`; 
-    };
+    }
 
     reset(){
         playerOne.life = playerOne.maxLife;
@@ -128,69 +155,23 @@ class Stage{
     upDatelog(name, damage){
         //verificador de vida do inimigo para determinar um valor de dano
         let porcentagem = (enemyOne.life / enemyOne.maxLife) * 100;
-        let healthM = 0;
+        let healthM; 
 
-        if(porcentagem > 0 && porcentagem<= 25){healthM = 1;}
+        if(porcentagem > 75){healthM = 0;}
+        else if(porcentagem > 50 && porcentagem <= 75){healthM = 1;}
         else if(porcentagem > 25 && porcentagem <= 50){healthM = 2;}
-        else if(porcentagem > 50 && porcentagem <= 75){healthM = 3;}
-        else if(porcentagem > 75 && porcentagem <= 100){healthM = 4;}
+        else if(porcentagem > 0){healthM = 3;}
 
-        //LOGS
-            
-        //logs do tiro de pistola
+        let logN = Math.floor(Math.random() * this.enLog[healthM].length);
         
-        if(healthM === 1){
-            log.innerHTML += `
-                Você desfiriu um tiro de ${name.name} no atirador, deu ${name.damage} de dano!
-                <br>
-                O Atirador reage e dispara em você ${damage}.
-                <br>
-                O atirador esta muito ferido,você consegue ver que as balas perfuraram sua pele ele esta sangrando muito, igual uma presa
-                <br> 
-                ele esta com ${enemyOne.life} de vida
-                <br>
-                <br>
-                `;
-        }
-        else if(healthM === 2){
-            log.innerHTML +=`
-            Você desfiriu um tiro revolver no atirador, deu ${name.damage} de dano!
-                <br>
-                O Atirador reage e dispara em você ${damage}.
-                <br>
-                O Atirador esta machucado, não se sabe quanto tempo ele durara.
-                <br> 
-                ele esta com ${enemyOne.life} de vida
-                <br>
-                <br>
+        this.lEl.innerHTML += `
+            <br>
+            <br>
+            ${this.weapon.attackLog[healthM]}
+            <br>
+            <br>
+            ${this.enLog[healthM][logN]}
             `;
-        }
-        else if(healthM === 3){
-            log.innerHTML +=`
-            Você desfiriu um tiro revolver no atirador, deu ${name.damage} de dano!
-            <br>
-            O Atirador reage e dispara em você ${damage}.
-            <br>
-            Voce parece o ferir ele esta perdendo a compustura que tinha antes.
-            <br> 
-            ele esta com ${enemyOne.life} de vida
-            <br>
-            <br>
-                `;
-        }
-        else if(healthM === 4){
-            log.innerHTML +=`
-            Você desfiriu um tiro revolver no atirador, deu ${name.damage} de dano!
-            <br>
-            O Atirador reage e dispara em você ${damage}.
-            <br>
-            Você parece causar dano mais não o parece abalar muito.
-            <br> 
-            ele esta com ${enemyOne.life} de vida
-            <br>
-            <br>
-            `;
-        }
     };
 
     pause(){

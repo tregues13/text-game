@@ -12,11 +12,15 @@ class Windon{
                 
                 element.style.display = 'flex';
 
-                if(dataEl === 'game-area'){
-                    stage.startGame();
-                }
-                else if(dataEl === 'shop'){
-                    shop.openToShop();
+                switch(dataEl){
+                    case'game-area':
+                        stage.startGame();
+                    break;
+
+                    case'shop':
+                        shop.openToShop();
+                    break;
+      
                 }
             }            
         });

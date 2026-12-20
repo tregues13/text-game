@@ -188,7 +188,7 @@ class Weapon{
 
     reloading(){
         this.currentAmmo = this.maxAmmo;
-        log.innerHTML += ` Enquanto você recarregava o atirador desfiriu um ataque em você, deu ${enemyOne.pistol} de dano!`;
+        log.innerHTML += `<br>Enquanto você recarregava o atirador desfiriu um ataque em você, deu ${enemyOne.pistol} de dano!`;
     }
 }
 
