@@ -1,5 +1,5 @@
 class Shop{
-    constructor(coinEl,sectionWindons,buyEl,arrowEl,descreptionEl,verifyEl,logEl){
+    constructor(coinEl,sectionWindons,buyEl,arrowEl,descreptionEl,verifyEl,logEl,player,stage,inventorys){
         this.coinEl = coinEl;
         this.buyEl = buyEl;
         this.sectionW = sectionWindons;
@@ -7,6 +7,11 @@ class Shop{
         this.desc = descreptionEl;
         this.verifyEl = verifyEl;
         this.log = logEl;
+
+        this.player = player;
+        this.stage = stage;
+        this.inventorys = inventorys;
+        
         this.price = 0;
         this.notCoin = [
             'Heh heh heh... Faltou moeda aí, forasteiro! Volte quando os bolsos estiverem cheios',
@@ -28,14 +33,14 @@ class Shop{
     }
 
     update(){
-        shop.coinEl.innerText = `${playerOne.coin}`;
+        this.coinEl.innerText = `${this.player.coin}`;
         this.verifyEl.forEach( (element,index) =>{
             
             let buyBtn = this.buyEl[index];
 
             this.price = Number(element.innerText.replace(/\D/g, ''));
             
-            if(playerOne.coin >= this.price){
+            if(this.player.coin >= this.price){
                 element.style.color = '#0f0';
                 buyBtn.style.background = '#0f0';
             } else{
@@ -104,16 +109,16 @@ class Shop{
 
         switch(dataType){
             case 'weapon':    
-                item = stage.allItems[dataEl];
+                item = this.stage.allItems[dataEl];
                 this.logShop(item);
-                if(!inventorys.weapons[dataEl]){
-                    if(playerOne.coin >= item.price){
-                        playerOne.coin -= item.price;
+                if(!this.inventorys.weapons[dataEl]){
+                    if(this.player.coin >= item.price){
+                        this.player.coin -= item.price;
                         action.forEach(button =>{
                             let dataB = button.dataset.item;
                             if(dataB === dataEl){
                                 button.classList.remove('lock');
-                                inventorys.addInventory(dataB);
+                                this.inventorys.addInventory(dataB);
                             }
                         });
                         item.status = true;
@@ -123,21 +128,21 @@ class Shop{
             break;
 
             case 'several':
-                item = stage.allItems[dataEl];
+                item = this.stage.allItems[dataEl];
                 this.logShop(item);
-                if(playerOne.coin >= item.price){
-                    playerOne.coin -= item.price
+                if(this.player.coin >= item.price){
+                    this.player.coin -= item.price;
                     item.amount++;
                     this.update();
                 }
             break;
 
             case 'improvements':
-                item = playerOne.ability[dataEl];
+                item = this.player.ability[dataEl];
                 this.logShop(item);
                 if(item.status != true){
-                    if(playerOne.coin >= item.price) {
-                        playerOne.coin -= item.price
+                    if(this.player.coin >= item.price) {
+                        this.player.coin -= item.price
                         item.upgrades(dataEl);
                         item.status = true;
                         this.update();

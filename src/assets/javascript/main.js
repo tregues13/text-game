@@ -94,7 +94,10 @@ const shop = new Shop(
     document.querySelectorAll('.arrow'),
     document.querySelectorAll('.description'),
     document.querySelectorAll('.verification'),
-    document.querySelector('.shop-log')
+    document.querySelector('.shop-log'),
+    playerOne,
+    stage,
+    inventorys
 );
 
 let enemyOne;
